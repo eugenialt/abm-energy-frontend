@@ -1,0 +1,14 @@
+.mobileAppContainer {
+  width: 100vw;
+  height: 100vh;
+  background-color: #f9fafb;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden; /* Запрещаем прокрутку всей страницы */
+}
+
+.contentArea {
+  flex: 1;
+  overflow-y: auto; /* Контент внутри скроллится */
+  padding-bottom: 90px; 
+}

@@ -1,0 +1,50 @@
+.barWrapper {
+  position: fixed;
+  bottom: 25px;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center; 
+  z-index: 1000;
+}
+
+.glassBar {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  width: 80%; 
+  height: 65px;
+  
+  /* эффект прозрачного матового стекла */
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  
+  /* Тонкая белая рамка для блика */
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 40px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  padding: 0 15px;
+}
+
+.navItem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  color: #374151; 
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.navItem.active {
+  color: #16a34a; 
+  background: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.navItem:active {
+  transform: scale(0.9);
+}
