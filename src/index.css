@@ -1,4 +1,11 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@900&display=swap');
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -8,4 +15,47 @@
 body {
   font-family: Arial, sans-serif;
   background-color: #f9fafb;
+}
+
+:root {
+  /* === БАЗОВЫЕ ПАЛИТРЫ === */
+  --lemon-chiffon: #F5ECBF;
+  --tea-green: #C2DE9B;
+  --dusty-rose: #B07B7B;
+  --olive-wood: #82735C;
+  --deep-mocha: #4B3B40;
+
+  --pearl-beige: #F3E6BD;
+  --golden-apricot: #D8973C;
+  --cotton-candy: #FD9BB7;
+  --brown-red: #AD2831;
+  --black-cherry: #640D14;
+
+  /* === СЕМАНТИЧЕСКИЕ ЦВЕТА === */
+  --bg-dark: var(--deep-mocha);
+  --bg-panel: var(--black-cherry);
+
+  /* Текст (включая цвета для темной темы карты) */
+  --text-main: #ffffff; 
+  --text-light: var(--lemon-chiffon);
+  --text-muted: #7a8299; 
+  --text-sub: #4a5068;
+
+  /* Акценты (rgba(216,151,60) - это golden-apricot) */
+  --accent: var(--golden-apricot);
+  --accent-glow: rgba(216, 151, 60, 0.35);
+  --accent-soft: rgba(216, 151, 60, 0.12);
+
+  /* Статусы */
+  --status-adopted: var(--tea-green);
+  --status-aware: var(--golden-apricot);
+  --status-unaware: var(--brown-red);
+
+  /* === UI ЭЛЕМЕНТЫ (Glassmorphism & Utilities) === */
+  --glass-bg: rgba(255, 255, 255, 0.03);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-hover: rgba(255, 255, 255, 0.06);
+
+  --panel-radius: 18px;
+  --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }

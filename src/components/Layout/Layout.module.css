@@ -4,11 +4,10 @@
   background-color: #f9fafb;
   display: flex;
   flex-direction: column;
-  overflow: hidden; /* Запрещаем прокрутку всей страницы */
+  overflow: hidden; 
 }
 
 .contentArea {
   flex: 1;
-  overflow-y: auto; /* Контент внутри скроллится */
-  padding-bottom: 90px; 
+  overflow-y: auto; 
 }

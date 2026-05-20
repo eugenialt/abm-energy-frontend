@@ -1,50 +1,194 @@
-.barWrapper {
+/* ─── DESKTOP TOPBAR ────────────────────────────────────────────── */
+.topbarWrapper {
   position: fixed;
-  bottom: 25px;
+  top: 0;
   left: 0;
   width: 100%;
   display: flex;
-  justify-content: center; 
+  justify-content: center;
   z-index: 1000;
+  padding: 18px 32px;
+  pointer-events: none;
 }
 
 .glassBar {
   display: flex;
-  justify-content: space-around;
   align-items: center;
-  width: 80%; 
-  height: 65px;
-  
-  /* эффект прозрачного матового стекла */
-  background: rgba(255, 255, 255, 0.25);
-  backdrop-filter: blur(15px);
-  -webkit-backdrop-filter: blur(15px);
-  
-  /* Тонкая белая рамка для блика */
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  border-radius: 40px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-  padding: 0 15px;
+  gap: 4px;
+  padding: 8px 8px 8px 20px;
+  pointer-events: auto;
+
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 100px;
+  box-shadow: 0 2px 24px rgba(0, 0, 0, 0.08);
 }
 
-.navItem {
+.logo {
   display: flex;
   align-items: center;
-  justify-content: center;
-  width: 45px;
-  height: 45px;
-  border-radius: 50%;
-  color: #374151; 
-  transition: all 0.3s ease;
+  gap: 7px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #2d3a29;
+  margin-right: 12px;
   text-decoration: none;
 }
 
+.logoDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #6a9e5a;
+  flex-shrink: 0;
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-right: 10px;
+}
+
+.navLink {
+  font-size: 13px;
+  font-weight: 500;
+  color: #5a6352;
+  padding: 7px 13px;
+  border-radius: 100px;
+  text-decoration: none;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.navLink:hover {
+  background: rgba(0, 0, 0, 0.06);
+  color: #2d3a29;
+}
+
+.navLink.active {
+  background: rgba(80, 130, 60, 0.12);
+  color: #3a6b2a;
+}
+
+.cta {
+  background: #2d3a29;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  padding: 9px 20px;
+  border-radius: 100px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+.cta:hover {
+  background: #3d5035;
+  transform: translateY(-1px);
+}
+/* ─── MOBILE BOTTOMBAR ──────────────────────────────────────────── */
+.barWrapper {
+  position: fixed;
+  bottom: 24px;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  z-index: 1000;
+  pointer-events: none;
+}
+
+.mobileBar {
+  display: flex;
+  align-items: center;
+  gap: 8px; /* Расстояние между кнопками */
+  padding: 8px;
+  pointer-events: auto;
+
+  background: rgba(100, 110, 90, 0.35); 
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 100px;
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.15);
+}
+
+/* Базовый стиль кнопки */
+.navItem {
+  display: flex;
+  align-items: center;
+  height: 48px;
+  min-width: 48px; /* Не даем кнопке стать меньше круга */
+  border-radius: 100px;
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+}
+
+.navItem:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Жесткий контейнер для иконки — она НИКОГДА больше не сплющится */
+.iconWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+}
+
+/* Текст полностью спрятан */
+.navText {
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  max-width: 0; /* Ширина 0 скрывает текст */
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Стили для активной "таблетки" */
 .navItem.active {
-  color: #16a34a; 
-  background: #ffffff;
+  background: rgba(235, 242, 230, 0.95);
+  color: #3d662e;
+  padding-right: 20px; /* Раздвигаем таблетку вправо */
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
 }
 
+.navItem.active .navText {
+  opacity: 1;
+  max-width: 100px; /* Даем тексту ширину, чтобы он появился */
+  margin-left: -4px; /* Двигаем текст чуть ближе к иконке */
+}
+
+/* Взаимодействие при клике */
 .navItem:active {
-  transform: scale(0.9);
+  transform: scale(0.95);
+  transition: transform 0.1s ease;
+}
+
+/* ─── RESPONSIVE ────────────────────────────────────────────────── */
+@media (min-width: 769px) {
+  .barWrapper { display: none; }
+}
+
+@media (max-width: 768px) {
+  .topbarWrapper { display: none; }
+}
+
+@media (max-width: 480px) {
+  .barWrapper { bottom: 16px; }
+  .mobileBar { padding: 6px; gap: 6px; }
+  .navItem { height: 44px; min-width: 44px; }
+  .iconWrapper { width: 44px; height: 44px; }
+  .navItem.active { padding-right: 16px; }
 }

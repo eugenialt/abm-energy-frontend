@@ -1,6 +1,6 @@
-import styles from './Account.module.css';
+import styles from './Dock.module.css';
 
-export default function Account() {
+export default function Dock() {
   return (
     <div className={styles.container}>
       <h1 className={styles.title}>Аккаунт</h1>
