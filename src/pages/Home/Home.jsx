@@ -27,12 +27,7 @@ const TEAM = [
   },
 ];
 
-const STATS = [
-  { value: "255", label: "Municipalities" },
-  { value: "10k+", label: "Simulated Agents" },
-  { value: "3", label: "Adoption States" },
-  { value: "2025", label: "Research Year" },
-];
+
 
 export default function Dock() {
   return (
@@ -79,15 +74,7 @@ export default function Dock() {
         </div>
       </section>
 
-      {/* ── STATS STRIP ─────────────────────────────────────────────────── */}
-      <section className={styles.statsStrip}>
-        {STATS.map((s) => (
-          <div key={s.label} className={styles.statItem}>
-            <span className={styles.statValue}>{s.value}</span>
-            <span className={styles.statLabel}>{s.label}</span>
-          </div>
-        ))}
-      </section>
+      
 
       {/* ── ABOUT ───────────────────────────────────────────────────────── */}
       <section className={styles.about} id="about">

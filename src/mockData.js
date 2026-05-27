@@ -1,11 +1,7 @@
 // ── mockData.js ──────────────────────────────────────────────────────────────
-// Импортируй coords.js отдельно в своём проекте:
-//   import { MUNI_COORDS } from './coords';
-// Здесь экспортируем только то, что нужно Map.jsx
 
-import { MUNI_COORDS } from "./coords";
-
-export { MUNI_COORDS };
+import citiesData from "./austria_cities.json";
+export const MUNI_COORDS = citiesData;
 
 export const STATE_COLORS = {
   ADOPTED: "#00E5A0",
@@ -52,11 +48,8 @@ export function buildPositions(agents, center) {
 }
 
 // ── Timeline builder ─────────────────────────────────────────────────────────
-// Из step-level статистики вычисляет состояние каждого агента на каждом шаге.
-// Возвращает: { [agentId]: { 0: 'ADOPTED', 1: 'AWARE', ... } }
 export function buildTimeline(agents, steps) {
   const timeline = {};
-  // Шаг 0 — начальное состояние агента
   agents.forEach((a) => {
     timeline[a.id] = { 0: a.state };
   });
@@ -68,12 +61,10 @@ export function buildTimeline(agents, steps) {
     const dAdopted = (curr.ADOPTED || 0) - (prev.ADOPTED || 0);
     const dAware = (curr.AWARE || 0) - (prev.AWARE || 0);
 
-    // Копируем предыдущий шаг
     agents.forEach((a) => {
       timeline[a.id][t] = timeline[a.id][t - 1];
     });
 
-    // AWARE → ADOPTED
     const toAdopt = Math.max(0, dAdopted + Math.max(0, -dAware));
     if (toAdopt > 0) {
       agents
@@ -84,7 +75,6 @@ export function buildTimeline(agents, steps) {
         });
     }
 
-    // UNAWARE → AWARE
     const toAware = Math.max(0, dAware);
     if (toAware > 0) {
       agents
@@ -98,379 +88,112 @@ export function buildTimeline(agents, steps) {
   return timeline;
 }
 
-// ── Raw demo data (Stainz) ────────────────────────────────────────────────────
-const RAW_AGENTS = [
-  {
-    id: 4,
-    group: 1,
-    income: 3,
-    age: 1959,
-    building_type: "1",
-    build_age: 4,
-    energy_std: "3",
-    subsidy: 1,
-    info_pas: 1,
-    state: "ADOPTED",
-  },
-  {
-    id: 16,
-    group: 1,
-    income: 2,
-    age: 1972,
-    building_type: "1",
-    build_age: 1,
-    energy_std: "6",
-    subsidy: 1,
-    info_pas: 1,
-    state: "ADOPTED",
-  },
-  {
-    id: 28,
-    group: 6,
-    income: 3,
-    age: 1972,
-    building_type: "1",
-    build_age: 1,
-    energy_std: "6",
-    subsidy: 1,
-    info_pas: 2,
-    state: "UNAWARE",
-  },
-  {
-    id: 183,
-    group: 1,
-    income: null,
-    age: 1953,
-    building_type: "1",
-    build_age: 5,
-    energy_std: "4",
-    subsidy: 1,
-    info_pas: 1,
-    state: "ADOPTED",
-  },
-  {
-    id: 235,
-    group: 2,
-    income: 3,
-    age: 1968,
-    building_type: "1",
-    build_age: 7,
-    energy_std: "4",
-    subsidy: 1,
-    info_pas: 2,
-    state: "ADOPTED",
-  },
-  {
-    id: 238,
-    group: 2,
-    income: 5,
-    age: 1961,
-    building_type: "1",
-    build_age: 7,
-    energy_std: "4",
-    subsidy: 1,
-    info_pas: 2,
-    state: "ADOPTED",
-  },
-  {
-    id: 262,
-    group: 6,
-    income: 3,
-    age: 1981,
-    building_type: "1",
-    build_age: 9,
-    energy_std: "2",
-    subsidy: 1,
-    info_pas: 2,
-    state: "UNAWARE",
-  },
-  {
-    id: 342,
-    group: 6,
-    income: 2,
-    age: 1955,
-    building_type: "1",
-    build_age: 4,
-    energy_std: "4",
-    subsidy: null,
-    info_pas: null,
-    state: "UNAWARE",
-  },
-  {
-    id: 401,
-    group: 6,
-    income: 1,
-    age: 1957,
-    building_type: "1",
-    build_age: 6,
-    energy_std: "6",
-    subsidy: null,
-    info_pas: null,
-    state: "UNAWARE",
-  },
-  {
-    id: 406,
-    group: 5,
-    income: 3,
-    age: 1987,
-    building_type: "1",
-    build_age: 9,
-    energy_std: "4",
-    subsidy: 1,
-    info_pas: 3,
-    state: "AWARE",
-  },
-  {
-    id: 411,
-    group: 6,
-    income: 2,
-    age: 1985,
-    building_type: "1",
-    build_age: 6,
-    energy_std: "6",
-    subsidy: 0,
-    info_pas: 1,
-    state: "UNAWARE",
-  },
-  {
-    id: 431,
-    group: 1,
-    income: 4,
-    age: 1946,
-    building_type: "1",
-    build_age: 6,
-    energy_std: "4",
-    subsidy: 1,
-    info_pas: 2,
-    state: "ADOPTED",
-  },
-  {
-    id: 700,
-    group: 1,
-    income: 2,
-    age: 1951,
-    building_type: "1",
-    build_age: 1,
-    energy_std: "6",
-    subsidy: 1,
-    info_pas: 2,
-    state: "ADOPTED",
-  },
-  {
-    id: 718,
-    group: 1,
-    income: null,
-    age: 1963,
-    building_type: "1",
-    build_age: 7,
-    energy_std: "3",
-    subsidy: 1,
-    info_pas: 3,
-    state: "ADOPTED",
-  },
-  {
-    id: 760,
-    group: 2,
-    income: 4,
-    age: 1970,
-    building_type: "1",
-    build_age: 3,
-    energy_std: "5",
-    subsidy: 0,
-    info_pas: 1,
-    state: "ADOPTED",
-  },
-  {
-    id: 942,
-    group: 1,
-    income: 3,
-    age: 1957,
-    building_type: "1",
-    build_age: 4,
-    energy_std: "5",
-    subsidy: 1,
-    info_pas: 1,
-    state: "ADOPTED",
-  },
-  {
-    id: 944,
-    group: 6,
-    income: 3,
-    age: 1976,
-    building_type: "1",
-    build_age: 9,
-    energy_std: "3",
-    subsidy: null,
-    info_pas: null,
-    state: "UNAWARE",
-  },
-  {
-    id: 1058,
-    group: 2,
-    income: 5,
-    age: 1988,
-    building_type: "1",
-    build_age: 9,
-    energy_std: "2",
-    subsidy: 1,
-    info_pas: 2,
-    state: "ADOPTED",
-  },
-  {
-    id: 1273,
-    group: 4,
-    income: null,
-    age: null,
-    building_type: "1",
-    build_age: 1,
-    energy_std: "4",
-    subsidy: 0,
-    info_pas: 3,
-    state: "AWARE",
-  },
-  {
-    id: 1343,
-    group: 1,
-    income: 3,
-    age: 1966,
-    building_type: "2",
-    build_age: 7,
-    energy_std: "6",
-    subsidy: 0,
-    info_pas: 0,
-    state: "ADOPTED",
-  },
-];
+// ── Synthetic Data Generator for Any Municipality ─────────────────────────────
 
-const RAW_EDGES = [
-  { source: 4, target: 16, weight: 0.905 },
-  { source: 4, target: 28, weight: 0.756 },
-  { source: 4, target: 235, weight: 0.912 },
-  { source: 4, target: 238, weight: 0.922 },
-  { source: 4, target: 942, weight: 0.997 },
-  { source: 4, target: 431, weight: 0.905 },
-  { source: 4, target: 700, weight: 0.913 },
-  { source: 4, target: 718, weight: 0.882 },
-  { source: 4, target: 183, weight: 0.879 },
-  { source: 4, target: 760, weight: 0.908 },
-  { source: 16, target: 700, weight: 0.969 },
-  { source: 16, target: 235, weight: 0.919 },
-  { source: 16, target: 238, weight: 0.908 },
-  { source: 16, target: 760, weight: 0.922 },
-  { source: 16, target: 942, weight: 0.902 },
-  { source: 16, target: 431, weight: 0.886 },
-  { source: 235, target: 238, weight: 0.989 },
-  { source: 235, target: 760, weight: 0.922 },
-  { source: 235, target: 718, weight: 0.955 },
-  { source: 238, target: 760, weight: 0.911 },
-  { source: 238, target: 718, weight: 0.96 },
-  { source: 942, target: 431, weight: 0.908 },
-  { source: 942, target: 235, weight: 0.909 },
-  { source: 942, target: 700, weight: 0.916 },
-  { source: 700, target: 238, weight: 0.91 },
-  { source: 718, target: 700, weight: 0.869 },
-  { source: 1058, target: 406, weight: 0.908 },
-  { source: 1058, target: 235, weight: 0.895 },
-  { source: 1058, target: 942, weight: 0.878 },
-  { source: 262, target: 406, weight: 0.751 },
-  { source: 28, target: 700, weight: 0.818 },
-  { source: 411, target: 431, weight: 0.791 },
-  { source: 401, target: 431, weight: 0.833 },
-  { source: 342, target: 235, weight: 0.755 },
-  { source: 1343, target: 235, weight: 0.922 },
-  { source: 1343, target: 718, weight: 0.883 },
-  { source: 1273, target: 16, weight: 0.85 },
-  { source: 1273, target: 235, weight: 0.775 },
-  { source: 406, target: 28, weight: 0.663 },
-  { source: 944, target: 262, weight: 0.693 },
-];
+function getRandomInt(min, max, randFunc) {
+  return Math.floor(randFunc() * (max - min + 1)) + min;
+}
 
-const RAW_STEPS = [
-  {
-    step: 0,
-    adopted_count: 13,
-    total_agents: 20,
-    adopted_rate: 0.65,
-    state_distribution: { ADOPTED: 13, UNAWARE: 6, AWARE: 1 },
-  },
-  {
-    step: 1,
-    adopted_count: 14,
-    total_agents: 20,
-    adopted_rate: 0.7,
-    state_distribution: { ADOPTED: 14, UNAWARE: 6 },
-  },
-  {
-    step: 2,
-    adopted_count: 14,
-    total_agents: 20,
-    adopted_rate: 0.7,
-    state_distribution: { ADOPTED: 14, UNAWARE: 6 },
-  },
-  {
-    step: 3,
-    adopted_count: 14,
-    total_agents: 20,
-    adopted_rate: 0.7,
-    state_distribution: { ADOPTED: 14, UNAWARE: 6 },
-  },
-  {
-    step: 4,
-    adopted_count: 14,
-    total_agents: 20,
-    adopted_rate: 0.7,
-    state_distribution: { ADOPTED: 14, UNAWARE: 6 },
-  },
-  {
-    step: 5,
-    adopted_count: 14,
-    total_agents: 20,
-    adopted_rate: 0.7,
-    state_distribution: { ADOPTED: 14, UNAWARE: 5, AWARE: 1 },
-  },
-  {
-    step: 6,
-    adopted_count: 15,
-    total_agents: 20,
-    adopted_rate: 0.75,
-    state_distribution: { ADOPTED: 15, UNAWARE: 5 },
-  },
-  {
-    step: 7,
-    adopted_count: 15,
-    total_agents: 20,
-    adopted_rate: 0.75,
-    state_distribution: { ADOPTED: 15, UNAWARE: 5 },
-  },
-  {
-    step: 8,
-    adopted_count: 15,
-    total_agents: 20,
-    adopted_rate: 0.75,
-    state_distribution: { ADOPTED: 15, UNAWARE: 3, AWARE: 2 },
-  },
-  {
-    step: 9,
-    adopted_count: 16,
-    total_agents: 20,
-    adopted_rate: 0.8,
-    state_distribution: { ADOPTED: 16, UNAWARE: 3, AWARE: 1 },
-  },
-];
+function generateSyntheticAgents(count, randFunc) {
+  const agents = [];
+  const buildingTypes = ["1", "2", "3"];
 
-// ── Главный экспорт ───────────────────────────────────────────────────────────
-// Map.jsx вызывает getDemoData() и получает всё необходимое
+  for (let i = 1; i <= count; i++) {
+    agents.push({
+      id: i,
+      group: getRandomInt(1, 6, randFunc),
+      income: getRandomInt(1, 5, randFunc),
+      age: getRandomInt(1940, 2020, randFunc),
+      building_type: buildingTypes[getRandomInt(0, 2, randFunc)],
+      build_age: getRandomInt(1, 9, randFunc),
+      energy_std: String(getRandomInt(1, 6, randFunc)),
+      subsidy: getRandomInt(0, 1, randFunc),
+      info_pas: getRandomInt(0, 3, randFunc),
+      state:
+        randFunc() > 0.6 ? "ADOPTED" : randFunc() > 0.3 ? "UNAWARE" : "AWARE",
+    });
+  }
+  return agents;
+}
+
+function generateSyntheticEdges(agents, randFunc) {
+  const edges = [];
+  agents.forEach((agent) => {
+    const connections = getRandomInt(1, 3, randFunc);
+    for (let i = 0; i < connections; i++) {
+      const targetId = getRandomInt(1, agents.length, randFunc);
+      if (targetId !== agent.id) {
+        edges.push({
+          source: agent.id,
+          target: targetId,
+          weight: (0.5 + randFunc() * 0.5).toFixed(3),
+        });
+      }
+    }
+  });
+  return edges;
+}
+
+function generateSyntheticSteps(agents, numSteps = 10, randFunc) {
+  const steps = [];
+  let currentStates = agents.map((a) => a.state);
+
+  for (let s = 0; s < numSteps; s++) {
+    let adoptedCount = 0;
+    let unawareCount = 0;
+    let awareCount = 0;
+
+    currentStates = currentStates.map((state) => {
+      let newState = state;
+      if (s > 0) {
+        if (state === "UNAWARE" && randFunc() > 0.8) newState = "AWARE";
+        if (state === "AWARE" && randFunc() > 0.7) newState = "ADOPTED";
+      }
+
+      if (newState === "ADOPTED") adoptedCount++;
+      else if (newState === "AWARE") awareCount++;
+      else unawareCount++;
+
+      return newState;
+    });
+
+    steps.push({
+      step: s,
+      adopted_count: adoptedCount,
+      total_agents: agents.length,
+      adopted_rate: (adoptedCount / agents.length).toFixed(2),
+      state_distribution: {
+        ADOPTED: adoptedCount,
+        UNAWARE: unawareCount,
+        AWARE: awareCount,
+      },
+    });
+  }
+  return steps;
+}
+
+// ── Main Export ───────────────────────────────────────────────────────────────
 export function getDemoData(municipality = "Stainz") {
   const center = MUNI_COORDS[municipality] || [46.88, 15.27];
-  const positions = buildPositions(RAW_AGENTS, center);
-  const timeline = buildTimeline(RAW_AGENTS, RAW_STEPS);
+
+  const seed = municipality
+    .split("")
+    .reduce((acc, char) => acc + char.charCodeAt(0), 0);
+  const randFunc = seededRand(seed);
+
+  const agents = generateSyntheticAgents(100, randFunc);
+  const edges = generateSyntheticEdges(agents, randFunc);
+  const steps = generateSyntheticSteps(agents, 15, randFunc);
+
+  const positions = buildPositions(agents, center);
+  const timeline = buildTimeline(agents, steps);
 
   return {
     municipality,
-    agents: RAW_AGENTS,
-    edges: RAW_EDGES,
-    steps: RAW_STEPS, // статистика по шагам (adopted_rate, state_distribution)
-    positions, // { [agentId]: [lat, lng] }
-    timeline, // { [agentId]: { [stepIdx]: 'ADOPTED'|'AWARE'|'UNAWARE' } }
+    agents,
+    edges,
+    steps,
+    positions,
+    timeline,
   };
 }

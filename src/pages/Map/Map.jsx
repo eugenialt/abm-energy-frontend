@@ -1,16 +1,40 @@
 import React, { useState, useEffect } from "react";
 import styles from "./Map.module.css";
-import { MapContainer, TileLayer } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
-import { MUNI_COORDS, getDemoData, STATE_COLORS } from "../../mockData";
-import { CircleMarker, Tooltip, Polyline } from "react-leaflet";
+import { getDemoData, STATE_COLORS, GROUP_LABEL } from "../../mockData";
+import citiesData from "../../austria_cities.json";
+import {
+  CircleMarker,
+  Tooltip,
+  Polyline,
+  useMap,
+  MapContainer,
+  TileLayer,
+} from "react-leaflet";
+
+export const MUNI_COORDS = citiesData;
+
+const MapRecenter = ({ center }) => {
+  const map = useMap();
+  useEffect(() => {
+    if (center && center.length === 2) {
+      map.flyTo([center[0], center[1]], 14, { animate: true, duration: 1.5 });
+    }
+  }, [center, map]);
+  return null;
+};
 
 const Map = () => {
-  const [city, changecity] = useState("Graz");
+  const [city, changecity] = useState(
+    MUNI_COORDS && Object.keys(MUNI_COORDS).length > 0
+      ? Object.keys(MUNI_COORDS).sort()[0]
+      : "Graz",
+  );
   const [numSteps, setNumSteps] = useState(10);
   const [apiData, setApiData] = useState(null);
   const [currentStep, setCurrentStep] = useState(0);
   const [isPlaying, setisPlaying] = useState(false);
+  const [isDark, setIsDark] = useState(true);
 
   const runSimulation = () => {
     const data = getDemoData(city);
@@ -34,7 +58,6 @@ const Map = () => {
     return () => clearInterval(interval);
   }, [isPlaying, apiData]);
 
-
   return (
     <div className={styles.mapPage}>
       <header className={styles.header}> {city}</header>
@@ -48,15 +71,17 @@ const Map = () => {
             value={city}
             onChange={(e) => changecity(e.target.value)}
           >
-            {Object.keys(MUNI_COORDS).map((cityI) => (
-              <option key={cityI} value={cityI}>
-                {cityI}
-              </option>
-            ))}
+            {Object.keys(MUNI_COORDS)
+              .sort()
+              .map((cityI) => (
+                <option key={cityI} value={cityI}>
+                  {cityI}
+                </option>
+              ))}
           </select>
-          <label className={styles.stepsLabel} htmlFor="">Steps: {numSteps}</label>
+          <label className={styles.stepsLabel}>Steps: {numSteps}</label>
           <input
-          className={styles.rangeSlider} 
+            className={styles.rangeSlider}
             type="range"
             min={1}
             max={30}
@@ -75,7 +100,7 @@ const Map = () => {
               Step {currentStep} / {apiData.steps.length - 1}
             </div>
             <input
-             className={styles.rangeSlider}
+              className={styles.rangeSlider}
               type="range"
               min={0}
               max={apiData.steps.length - 1}
@@ -84,18 +109,36 @@ const Map = () => {
             />
           </div>
         )}
-        <button  className={styles.playBtn} onClick={() => setisPlaying(!isPlaying)}>
-          {isPlaying ? "Pause" : "Play"}
-        </button>
+        <div style={{ display: "flex", gap: 6 }}>
+          <button
+            className={styles.playBtn}
+            onClick={() => setisPlaying(!isPlaying)}
+          >
+            {isPlaying ? "Pause" : "Play"}
+          </button>
+          <button
+            className={styles.themeBtn}
+            onClick={() => setIsDark(!isDark)}
+          >
+            {isDark ? "☀ Light" : "☾ Dark"}
+          </button>
+        </div>
       </aside>
 
-      <main className={styles.mapWrapper}>
+      <main className={isDark ? styles.mapWrapper : styles.mapWrapperLight}>
         <MapContainer
           center={MUNI_COORDS[city] || [47.07, 15.44]}
           zoom={14}
           style={{ height: "100%", width: "100%" }}
         >
-          <TileLayer url="https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}{r}.png" />
+          <TileLayer
+            url={
+              isDark
+                ? "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
+                : "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png"
+            }
+          />
+          <MapRecenter center={MUNI_COORDS[city]} />
           {apiData &&
             apiData.edges.map((edge, index) => {
               const a = apiData.positions[edge.source];
@@ -133,8 +176,50 @@ const Map = () => {
                     fillOpacity: 0.92,
                   }}
                 >
-                  <Tooltip>
-                    Агент #{agent.id} — Статус: {currentState}
+                  {/* English Agent Tooltip */}
+                  <Tooltip
+                    direction="top"
+                    offset={[0, -10]}
+                    opacity={1}
+                    className={styles.agentTooltip}
+                  >
+                    <div className={styles.tooltipHeader}>
+                      <span className={styles.tooltipId}>
+                        Agent #{agent.id}
+                      </span>
+                      <span
+                        className={styles.tooltipState}
+                        style={{ color: markerColor }}
+                      >
+                        {currentState}
+                      </span>
+                    </div>
+                    <div className={styles.tooltipBody}>
+                      <div className={styles.tRow}>
+                        <span>Group:</span>
+                        <span className={styles.tValue}>
+                          {GROUP_LABEL[agent.group] || "Unknown"}
+                        </span>
+                      </div>
+                      <div className={styles.tRow}>
+                        <span>Income (1-5):</span>
+                        <span className={styles.tValue}>
+                          {agent.income ? agent.income : "N/A"}
+                        </span>
+                      </div>
+                      <div className={styles.tRow}>
+                        <span>Building Year:</span>
+                        <span className={styles.tValue}>
+                          {agent.age || "N/A"}
+                        </span>
+                      </div>
+                      <div className={styles.tRow}>
+                        <span>Energy Standard:</span>
+                        <span className={styles.tValue}>
+                          {agent.energy_std || "N/A"}
+                        </span>
+                      </div>
+                    </div>
                   </Tooltip>
                 </CircleMarker>
               );
