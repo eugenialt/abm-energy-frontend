@@ -197,3 +197,38 @@ export function getDemoData(municipality = "Stainz") {
     timeline,
   };
 }
+
+const P_BASE = 0.05;
+
+export function calcTransitionProbability(agentId, agentState, edges, timeline, currentStep) {
+  if (agentState === "ADOPTED") return null; // уже финальный стейт
+
+  const nextState = agentState === "UNAWARE" ? "AWARE" : "ADOPTED";
+  const requiredNeighborState = agentState === "UNAWARE" ? "AWARE" : "ADOPTED";
+
+  // Соседи агента
+  const neighborIds = edges
+    .filter(e => e.source === agentId || e.target === agentId)
+    .map(e => e.source === agentId ? e.target : e.source);
+
+  // Только соседи в нужном стейте
+  const activeNeighbors = neighborIds.filter(nId => {
+    const nTimeline = timeline[nId] || {};
+    const nState = nTimeline[currentStep] ?? null;
+    return nState === requiredNeighborState;
+  });
+
+  if (activeNeighbors.length === 0) return { prob: P_BASE, nextState };
+
+  // P = 1 − ∏(1 − w · p_base)
+  const edges_filtered = edges.filter(e =>
+    (e.source === agentId || e.target === agentId) &&
+    activeNeighbors.includes(e.source === agentId ? e.target : e.source)
+  );
+
+  const product = edges_filtered.reduce((acc, e) => {
+    return acc * (1 - parseFloat(e.weight) * P_BASE);
+  }, 1);
+
+  return { prob: Math.round((1 - product) * 100), nextState };
+}

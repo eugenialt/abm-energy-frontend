@@ -1,7 +1,12 @@
 import React, { useState, useEffect } from "react";
 import styles from "./Map.module.css";
 import "leaflet/dist/leaflet.css";
-import { getDemoData, STATE_COLORS, GROUP_LABEL } from "../../mockData";
+import {
+  getDemoData,
+  STATE_COLORS,
+  GROUP_LABEL,
+  calcTransitionProbability,
+} from "../../mockData";
 import citiesData from "../../austria_cities.json";
 import {
   CircleMarker,
@@ -35,6 +40,8 @@ const Map = () => {
   const [currentStep, setCurrentStep] = useState(0);
   const [isPlaying, setisPlaying] = useState(false);
   const [isDark, setIsDark] = useState(true);
+  const [selectedAgent, setSelectedAgent] = useState(null);
+  const [isPanelOpen, setIsPanelOpen] = useState(false);
 
   const runSimulation = () => {
     const data = getDemoData(city);
@@ -61,69 +68,78 @@ const Map = () => {
   return (
     <div className={styles.mapPage}>
       <header className={styles.header}> {city}</header>
-      <aside className={styles.aside}>
-        <div className={styles.panel}>
-          <div className={styles.plabel}>Simulation Config</div>
+      <button
+        className={styles.panelToggle}
+        onClick={() => setIsPanelOpen(!isPanelOpen)}
+      >
+        {isPanelOpen ? "✕ Close" : "⚙ Open Menu "}
+      </button>
 
-          <div className={styles.field}></div>
-          <select
-            className={styles.citySelect}
-            value={city}
-            onChange={(e) => changecity(e.target.value)}
-          >
-            {Object.keys(MUNI_COORDS)
-              .sort()
-              .map((cityI) => (
-                <option key={cityI} value={cityI}>
-                  {cityI}
-                </option>
-              ))}
-          </select>
-          <label className={styles.stepsLabel}>Steps: {numSteps}</label>
-          <input
-            className={styles.rangeSlider}
-            type="range"
-            min={1}
-            max={30}
-            value={numSteps}
-            onChange={(e) => setNumSteps(Number(e.target.value))}
-          />
-          <button className={styles.btn} onClick={runSimulation}>
-            {" "}
-            ▶ Run Simulation
-          </button>
-        </div>
+      {isPanelOpen && (
+        <aside className={styles.aside}>
+          <div className={styles.panel}>
+            <div className={styles.plabel}>Simulation Config</div>
 
-        {apiData && (
-          <div className={styles.stepHdr}>
-            <div className={styles.stepLbl}>
-              Step {currentStep} / {apiData.steps.length - 1}
-            </div>
+            <div className={styles.field}></div>
+            <select
+              className={styles.citySelect}
+              value={city}
+              onChange={(e) => changecity(e.target.value)}
+            >
+              {Object.keys(MUNI_COORDS)
+                .sort()
+                .map((cityI) => (
+                  <option key={cityI} value={cityI}>
+                    {cityI}
+                  </option>
+                ))}
+            </select>
+            <label className={styles.stepsLabel}>Steps: {numSteps}</label>
             <input
               className={styles.rangeSlider}
               type="range"
-              min={0}
-              max={apiData.steps.length - 1}
-              value={currentStep}
-              onChange={(e) => setCurrentStep(Number(e.target.value))}
+              min={1}
+              max={30}
+              value={numSteps}
+              onChange={(e) => setNumSteps(Number(e.target.value))}
             />
+            <button className={styles.btn} onClick={runSimulation}>
+              {" "}
+              ▶ Run Simulation
+            </button>
           </div>
-        )}
-        <div style={{ display: "flex", gap: 6 }}>
-          <button
-            className={styles.playBtn}
-            onClick={() => setisPlaying(!isPlaying)}
-          >
-            {isPlaying ? "Pause" : "Play"}
-          </button>
-          <button
-            className={styles.themeBtn}
-            onClick={() => setIsDark(!isDark)}
-          >
-            {isDark ? "☀ Light" : "☾ Dark"}
-          </button>
-        </div>
-      </aside>
+
+          {apiData && (
+            <div className={styles.stepHdr}>
+              <div className={styles.stepLbl}>
+                Step {currentStep} / {apiData.steps.length - 1}
+              </div>
+              <input
+                className={styles.rangeSlider}
+                type="range"
+                min={0}
+                max={apiData.steps.length - 1}
+                value={currentStep}
+                onChange={(e) => setCurrentStep(Number(e.target.value))}
+              />
+            </div>
+          )}
+          <div style={{ display: "flex", gap: 6 }}>
+            <button
+              className={styles.playBtn}
+              onClick={() => setisPlaying(!isPlaying)}
+            >
+              {isPlaying ? "Pause" : "Play"}
+            </button>
+            <button
+              className={styles.themeBtn}
+              onClick={() => setIsDark(!isDark)}
+            >
+              {isDark ? "☀ Light" : "☾ Dark"}
+            </button>
+          </div>
+        </aside>
+      )}
 
       <main className={isDark ? styles.mapWrapper : styles.mapWrapperLight}>
         <MapContainer
@@ -175,6 +191,9 @@ const Map = () => {
                     weight: 1.5,
                     fillOpacity: 0.92,
                   }}
+                  eventHandlers={{
+                    click: () => setSelectedAgent({ ...agent, currentState }),
+                  }}
                 >
                   {/* English Agent Tooltip */}
                   <Tooltip
@@ -225,6 +244,101 @@ const Map = () => {
               );
             })}
         </MapContainer>
+        {selectedAgent && (
+          <div
+            className={styles.modalOverlay}
+            onClick={() => setSelectedAgent(null)}
+          >
+            <div
+              className={styles.modalCard}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                className={styles.modalClose}
+                onClick={() => setSelectedAgent(null)}
+              >
+                ✕
+              </button>
+              <div className={styles.modalTitle}>SELECTED AGENT</div>
+              <div className={styles.modalBody}>
+                <div className={styles.modalName}>
+                  Agent #{selectedAgent.id} —
+                  <span
+                    style={{ color: STATE_COLORS[selectedAgent.currentState] }}
+                  >
+                    {" "}
+                    {selectedAgent.currentState}
+                  </span>
+                </div>
+                <div className={styles.modalRow}>
+                  <span>Group:</span>
+                  <b>
+                    {selectedAgent.group} · {GROUP_LABEL[selectedAgent.group]}
+                  </b>
+                </div>
+                <div className={styles.modalRow}>
+                  <span>Age:</span>
+                  <b>{selectedAgent.age}</b>
+                  <span style={{ marginLeft: 16 }}>Income:</span>
+                  <b>{selectedAgent.income}</b>
+                </div>
+                <div className={styles.modalRow}>
+                  <span>Build age cat:</span>
+                  <b>{selectedAgent.build_age}</b>
+                  <span style={{ marginLeft: 16 }}>Energy std:</span>
+                  <b>{selectedAgent.energy_std}</b>
+                </div>
+                <div className={styles.modalRow}>
+                  <span>Subsidy:</span>
+                  <b>{selectedAgent.subsidy ? "Yes" : "No"}</b>
+                </div>
+                <div className={styles.modalRow}>
+                  <span>Network:</span>
+                  <b>
+                    {
+                      apiData.edges.filter(
+                        (e) =>
+                          e.source === selectedAgent.id ||
+                          e.target === selectedAgent.id,
+                      ).length
+                    }{" "}
+                    known renovators
+                  </b>
+                </div>
+                {(() => {
+                  const transition = calcTransitionProbability(
+                    selectedAgent.id,
+                    selectedAgent.currentState,
+                    apiData.edges,
+                    apiData.timeline,
+                    currentStep,
+                  );
+                  return transition ? (
+                    <div className={styles.modalRow}>
+                      <span>
+                        Transition to{" "}
+                        <b
+                          style={{ color: STATE_COLORS[transition.nextState] }}
+                        >
+                          {transition.nextState}
+                        </b>
+                        :
+                      </span>
+                      <b>{transition.prob}%</b>
+                    </div>
+                  ) : (
+                    <div className={styles.modalRow}>
+                      <span>Status:</span>
+                      <b style={{ color: STATE_COLORS["ADOPTED"] }}>
+                        Final state
+                      </b>
+                    </div>
+                  );
+                })()}
+              </div>
+            </div>
+          </div>
+        )}
       </main>
 
       <div className={styles.rightPanel}>
