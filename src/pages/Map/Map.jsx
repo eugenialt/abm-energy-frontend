@@ -41,7 +41,13 @@ const Map = () => {
   const [isPlaying, setisPlaying] = useState(false);
   const [isDark, setIsDark] = useState(true);
   const [selectedAgent, setSelectedAgent] = useState(null);
-  const [isPanelOpen, setIsPanelOpen] = useState(false);
+  const [isPanelOpen, setIsPanelOpen] = useState(() => {
+
+    if (typeof window !== "undefined") {
+      return window.innerWidth > 768;
+    }
+    return false;
+  });
 
   const runSimulation = () => {
     const data = getDemoData(city);
