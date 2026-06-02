@@ -42,7 +42,6 @@ const Map = () => {
   const [isDark, setIsDark] = useState(true);
   const [selectedAgent, setSelectedAgent] = useState(null);
   const [isPanelOpen, setIsPanelOpen] = useState(() => {
-
     if (typeof window !== "undefined") {
       return window.innerWidth > 768;
     }
@@ -147,6 +146,7 @@ const Map = () => {
         </aside>
       )}
 
+      {/* КАРТА */}
       <main className={isDark ? styles.mapWrapper : styles.mapWrapperLight}>
         <MapContainer
           center={MUNI_COORDS[city] || [47.07, 15.44]}
@@ -181,7 +181,6 @@ const Map = () => {
           {apiData &&
             apiData.agents.map((agent) => {
               const pos = apiData.positions[agent.id];
-              // Берем статус из таймлайна для текущего шага. Если его там нет, берем базовый статус агента.
               const agentTimeline = apiData.timeline[agent.id] || {};
               const currentState = agentTimeline[currentStep] ?? agent.state;
               const markerColor = STATE_COLORS[currentState] || "#999999";
@@ -201,7 +200,6 @@ const Map = () => {
                     click: () => setSelectedAgent({ ...agent, currentState }),
                   }}
                 >
-                  {/* English Agent Tooltip */}
                   <Tooltip
                     direction="top"
                     offset={[0, -10]}
@@ -250,139 +248,144 @@ const Map = () => {
               );
             })}
         </MapContainer>
-        {selectedAgent && (
-          <div
-            className={styles.modalOverlay}
-            onClick={() => setSelectedAgent(null)}
-          >
-            <div
-              className={styles.modalCard}
-              onClick={(e) => e.stopPropagation()}
-            >
-              <button
-                className={styles.modalClose}
-                onClick={() => setSelectedAgent(null)}
-              >
-                ✕
-              </button>
-              <div className={styles.modalTitle}>SELECTED AGENT</div>
-              <div className={styles.modalBody}>
-                <div className={styles.modalName}>
-                  Agent #{selectedAgent.id} —
-                  <span
-                    style={{ color: STATE_COLORS[selectedAgent.currentState] }}
-                  >
-                    {" "}
-                    {selectedAgent.currentState}
-                  </span>
-                </div>
-                <div className={styles.modalRow}>
-                  <span>Group:</span>
-                  <b>
-                    {selectedAgent.group} · {GROUP_LABEL[selectedAgent.group]}
-                  </b>
-                </div>
-                <div className={styles.modalRow}>
-                  <span>Age:</span>
-                  <b>{selectedAgent.age}</b>
-                  <span style={{ marginLeft: 16 }}>Income:</span>
-                  <b>{selectedAgent.income}</b>
-                </div>
-                <div className={styles.modalRow}>
-                  <span>Build age cat:</span>
-                  <b>{selectedAgent.build_age}</b>
-                  <span style={{ marginLeft: 16 }}>Energy std:</span>
-                  <b>{selectedAgent.energy_std}</b>
-                </div>
-                <div className={styles.modalRow}>
-                  <span>Subsidy:</span>
-                  <b>{selectedAgent.subsidy ? "Yes" : "No"}</b>
-                </div>
-                <div className={styles.modalRow}>
-                  <span>Network:</span>
-                  <b>
-                    {
-                      apiData.edges.filter(
-                        (e) =>
-                          e.source === selectedAgent.id ||
-                          e.target === selectedAgent.id,
-                      ).length
-                    }{" "}
-                    known renovators
-                  </b>
-                </div>
-                {(() => {
-                  const transition = calcTransitionProbability(
-                    selectedAgent.id,
-                    selectedAgent.currentState,
-                    apiData.edges,
-                    apiData.timeline,
-                    currentStep,
-                  );
-                  return transition ? (
-                    <div className={styles.modalRow}>
-                      <span>
-                        Transition to{" "}
-                        <b
-                          style={{ color: STATE_COLORS[transition.nextState] }}
-                        >
-                          {transition.nextState}
-                        </b>
-                        :
-                      </span>
-                      <b>{transition.prob}%</b>
-                    </div>
-                  ) : (
-                    <div className={styles.modalRow}>
-                      <span>Status:</span>
-                      <b style={{ color: STATE_COLORS["ADOPTED"] }}>
-                        Final state
-                      </b>
-                    </div>
-                  );
-                })()}
-              </div>
-            </div>
-          </div>
-        )}
       </main>
 
-      <div className={styles.rightPanel}>
-        <div className={styles.panel}>
-          <div className={styles.plabel}>Statistics</div>
+      {/* ПАНЕЛЬ СТАТИСТИКИ (Скрывается вместе с левым меню) */}
+      {isPanelOpen && (
+        <div className={styles.rightPanel}>
+          <div className={styles.panel}>
+            <div className={styles.plabel}>Statistics</div>
 
-          {apiData ? (
-            <>
-              <div className={styles.statRow}>
-                <span className={styles.statLabel}>Total agents</span>
-                <span className={styles.statValue}>
-                  {apiData.agents.length}
+            {apiData ? (
+              <>
+                <div className={styles.statRow}>
+                  <span className={styles.statLabel}>Total agents</span>
+                  <span className={styles.statValue}>
+                    {apiData.agents.length}
+                  </span>
+                </div>
+                <div className={styles.statRow}>
+                  <span className={styles.statLabel}>Connections</span>
+                  <span className={styles.statValue}>{apiData.edges.length}</span>
+                </div>
+
+                {["ADOPTED", "AWARE", "UNAWARE"].map((state) => (
+                  <div key={state} className={styles.statRow}>
+                    <span
+                      className={styles.statDot}
+                      style={{ background: STATE_COLORS[state] }}
+                    />
+                    <span className={styles.statLabel}>{state}</span>
+                  </div>
+                ))}
+              </>
+            ) : (
+              <div className={styles.ainfo}>
+                No data yet.
+                <br />
+                Press <b>Run Simulation</b>.
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* МОДАЛЬНОЕ ОКНО АГЕНТА (Вынесено поверх всего) */}
+      {selectedAgent && (
+        <div
+          className={styles.modalOverlay}
+          onClick={() => setSelectedAgent(null)}
+        >
+          <div
+            className={styles.modalCard}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              className={styles.modalClose}
+              onClick={() => setSelectedAgent(null)}
+            >
+              ✕
+            </button>
+            <div className={styles.modalTitle}>SELECTED AGENT</div>
+            <div className={styles.modalBody}>
+              <div className={styles.modalName}>
+                Agent #{selectedAgent.id} —
+                <span
+                  style={{ color: STATE_COLORS[selectedAgent.currentState] }}
+                >
+                  {" "}
+                  {selectedAgent.currentState}
                 </span>
               </div>
-              <div className={styles.statRow}>
-                <span className={styles.statLabel}>Connections</span>
-                <span className={styles.statValue}>{apiData.edges.length}</span>
+              <div className={styles.modalRow}>
+                <span>Group:</span>
+                <b>
+                  {selectedAgent.group} · {GROUP_LABEL[selectedAgent.group]}
+                </b>
               </div>
-
-              {["ADOPTED", "AWARE", "UNAWARE"].map((state) => (
-                <div key={state} className={styles.statRow}>
-                  <span
-                    className={styles.statDot}
-                    style={{ background: STATE_COLORS[state] }}
-                  />
-                  <span className={styles.statLabel}>{state}</span>
-                </div>
-              ))}
-            </>
-          ) : (
-            <div className={styles.ainfo}>
-              No data yet.
-              <br />
-              Press <b>Run Simulation</b>.
+              <div className={styles.modalRow}>
+                <span>Age:</span>
+                <b>{selectedAgent.age}</b>
+                <span style={{ marginLeft: 16 }}>Income:</span>
+                <b>{selectedAgent.income}</b>
+              </div>
+              <div className={styles.modalRow}>
+                <span>Build age cat:</span>
+                <b>{selectedAgent.build_age}</b>
+                <span style={{ marginLeft: 16 }}>Energy std:</span>
+                <b>{selectedAgent.energy_std}</b>
+              </div>
+              <div className={styles.modalRow}>
+                <span>Subsidy:</span>
+                <b>{selectedAgent.subsidy ? "Yes" : "No"}</b>
+              </div>
+              <div className={styles.modalRow}>
+                <span>Network:</span>
+                <b>
+                  {
+                    apiData.edges.filter(
+                      (e) =>
+                        e.source === selectedAgent.id ||
+                        e.target === selectedAgent.id,
+                    ).length
+                  }{" "}
+                  known renovators
+                </b>
+              </div>
+              {(() => {
+                const transition = calcTransitionProbability(
+                  selectedAgent.id,
+                  selectedAgent.currentState,
+                  apiData.edges,
+                  apiData.timeline,
+                  currentStep,
+                );
+                return transition ? (
+                  <div className={styles.modalRow}>
+                    <span>
+                      Transition to{" "}
+                      <b
+                        style={{ color: STATE_COLORS[transition.nextState] }}
+                      >
+                        {transition.nextState}
+                      </b>
+                      :
+                    </span>
+                    <b>{transition.prob}%</b>
+                  </div>
+                ) : (
+                  <div className={styles.modalRow}>
+                    <span>Status:</span>
+                    <b style={{ color: STATE_COLORS["ADOPTED"] }}>
+                      Final state
+                    </b>
+                  </div>
+                );
+              })()}
             </div>
-          )}
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 };

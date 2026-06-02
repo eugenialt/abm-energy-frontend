@@ -6,6 +6,12 @@
   flex-direction: column;
 }
 
+body, html {
+  overflow: hidden;
+  background-color: #0d0d0d;
+  overscroll-behavior: none;
+}
+
 * {
   margin: 0;
   padding: 0;

@@ -684,11 +684,19 @@
 .modalOverlay {
   position: fixed;
   inset: 0;
-  background: rgba(0,0,0,0.55);
-  z-index: 1000;
+  /* Делаем фон темнее и добавляем приятное размытие (эффект стекла) */
+  background: rgba(0, 0, 0, 0.75); 
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  
+  /* Устанавливаем огромный z-index, чтобы перекрыть абсолютно всё */
+  z-index: 9999; 
+  
   display: flex;
   align-items: center;
   justify-content: center;
+  /* Запрещаем скролл на самом оверлее */
+  touch-action: none; 
 }
 
 .modalCard {
