@@ -22,18 +22,22 @@
 }
 
 /* ─── HEADER ────────────────────────────────────────────────────── */
+/* ─── HEADER ────────────────────────────────────────────────────── */
 .header {
   position: absolute;
   top: 32px;
-  left: 44px;
+  left: 80px; /* Сдвигаем вправо, чтобы пропустить кнопки зума (было 44px) */
   z-index: 200;
   font-family: "Syne", sans-serif;
   font-size: clamp(22px, 2.8vw, 38px);
   font-weight: 800;
-  line-height: 1;
+  
+  /* ИСПРАВЛЯЕМ ОБРЕЗАНИЕ ТЕКСТА */
+  line-height: 1.2;      /* Даем буквам больше высоты (было 1) */
+  padding-bottom: 8px;   /* Дополнительный воздух снизу для градиента */
+  
   letter-spacing: -0.02em;
   color: var(--text-main);
-  /* Subtle gold shimmer on the city name */
   background: linear-gradient(120deg, #fff 60%, var(--tea-green) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -364,6 +368,7 @@
   border-radius: 10px !important;
   overflow: hidden;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4) !important;
+  margin-top: 70px !important; /* Опускаем кнопки под заголовок */
 }
 
 :global(.leaflet-control-zoom a) {
