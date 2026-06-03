@@ -680,7 +680,7 @@
   }
 
   .footerCta {
-    min-height: 50vh; /* На телефоне блок займет половину экрана */
+    min-height: 70vh; /* На телефоне блок займет половину экрана */
     padding: 24px;
   }
   .aboutInner {
