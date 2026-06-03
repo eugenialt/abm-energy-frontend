@@ -15,6 +15,7 @@ import {
   useMap,
   MapContainer,
   TileLayer,
+  ZoomControl,
 } from "react-leaflet";
 
 export const MUNI_COORDS = citiesData;
@@ -52,6 +53,9 @@ const Map = () => {
     const data = getDemoData(city);
     setApiData(data);
     setCurrentStep(0);
+    if (window.innerWidth <= 768) {
+      setIsPanelOpen(false);
+    }
   };
 
   useEffect(() => {

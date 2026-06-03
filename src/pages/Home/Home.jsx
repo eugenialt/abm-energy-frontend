@@ -1,60 +1,63 @@
 import styles from "./Home.module.css";
 
+// Данные команды взяты из проектного плана (AP-Leitung & Rollen)
 const TEAM = [
   {
-    name: "Your Name",
-    role: "Lead Researcher",
-    bio: "Short bio about your research focus and background.",
-    img: null, // замени на: import photo from './assets/photo1.jpg' и передай сюда
+    name: "Jakob Kammerer",
+    role: "Project Lead",
+    bio: "Responsible for scheduling, team coordination, progress tracking, and overall project documentation.",
+    img: null, 
   },
   {
-    name: "Your Name",
-    role: "Data Scientist",
-    bio: "Short bio about your research focus and background.",
+    name: "Rauan Dauletbek",
+    role: "Tech Lead Backend",
+    bio: "In charge of server-side architecture, data processing, and API development.",
     img: null,
   },
   {
-    name: "Your Name",
-    role: "Urban Analyst",
-    bio: "Short bio about your research focus and background.",
+    name: "Yauheniya Litvintsava",
+    role: "Lead Frontend & QA",
+    bio: "Focuses on frontend concepts, interactive testing, quality assurance, and documentation.",
     img: null,
   },
   {
-    name: "Your Name",
-    role: "Simulation Engineer",
-    bio: "Short bio about your research focus and background.",
+    name: "Uliana Kozlytska",
+    role: "Lead UI/UX & Visualization",
+    bio: "Responsible for the user perspective, interface design concepts, and network visualization.",
+    img: null,
+  },
+  {
+    name: "Innokentii Mikhalevskii",
+    role: "Backend & Integration",
+    bio: "Handles API structure, server logic, data flow, and technical integration of components.",
     img: null,
   },
 ];
 
-
-
-export default function Dock() {
+export default function Home() {
   return (
     <div className={styles.page}>
       {/* ── HERO ────────────────────────────────────────────────────────── */}
       <section className={styles.hero}>
-        {/* Фоновое фото + оверлей */}
         <div className={styles.heroBg} />
         <div className={styles.heroOverlay} />
 
         <div className={styles.heroContent}>
           <div className={styles.heroBadge}>
             <span className={styles.heroBadgeDot} />
-            ABM4 · Energy Transition Research
+            ABM4Energy Transition · Social Network
           </div>
 
           <h1 className={styles.heroTitle}>
-            Powering the transition.
+            Visualizing the transition.
             <br />
-            <em>One agent at a time.</em>
+            <em>One connection at a time.</em>
           </h1>
 
           <p className={styles.heroSub}>
-            Discover how social dynamics and individual choices drive renewable
-            energy adoption.
+            Discover how social dynamics, politics, and individual choices drive renewable energy adoption.
             <br className={styles.brDesktop} />
-            An interactive agent-based model of our future.
+            An interactive tool translating complex datasets into understandable social networks.
           </p>
 
           <div className={styles.heroCtas}>
@@ -74,28 +77,21 @@ export default function Dock() {
         </div>
       </section>
 
-      
-
       {/* ── ABOUT ───────────────────────────────────────────────────────── */}
       <section className={styles.about} id="about">
         <div className={styles.aboutInner}>
           <div className={styles.aboutText}>
             <p className={styles.sectionTag}>About the Project</p>
             <h2 className={styles.sectionTitle}>
-              Simulating the path
+              Simulating relationships
               <br />
-              to a greener Styria
+              in the Energy Transition
             </h2>
             <p className={styles.aboutBody}>
-              The energy transition isn't just a technical challenge — it's a
-              social one. Our agent-based simulation maps how awareness spreads,
-              decisions are made, and adoption cascades through real
-              communities.
+              The energy transition is a complex field involving many actors: politics, companies, research institutions, and citizens. The interactions between them are often hidden in traditional data representations.
             </p>
             <p className={styles.aboutBody}>
-              Select any of the 255 Styrian municipalities, configure simulation
-              parameters, and watch the diffusion unfold across the social
-              network — household by household.
+              Our prototype automatically converts unstructured datasets into interactive network graphs. By defining nodes and edges, we make hidden dynamics, influences, and social relationships visible and explorable for everyone.
             </p>
           </div>
           <div className={styles.aboutVisual}>
@@ -105,7 +101,7 @@ export default function Dock() {
                 style={{ background: "#00E5A0" }}
               />
               <span>ADOPTED</span>
-              <p>Household has installed renewable energy technology.</p>
+              <p>The actor has actively implemented or supported renewable energy technologies.</p>
             </div>
             <div className={styles.aboutCard}>
               <div
@@ -113,7 +109,7 @@ export default function Dock() {
                 style={{ background: "#FFB930" }}
               />
               <span>AWARE</span>
-              <p>Household is informed but hasn't adopted yet.</p>
+              <p>The actor is informed about the transition but hasn't adopted yet.</p>
             </div>
             <div className={styles.aboutCard}>
               <div
@@ -121,7 +117,7 @@ export default function Dock() {
                 style={{ background: "#FF4D6D" }}
               />
               <span>UNAWARE</span>
-              <p>Household has not yet been reached by information.</p>
+              <p>The actor has not yet been reached by information or network influence.</p>
             </div>
           </div>
         </div>
@@ -160,7 +156,7 @@ export default function Dock() {
       <section className={styles.footerCta}>
         <h2 className={styles.footerCtaTitle}>Ready to explore?</h2>
         <p className={styles.footerCtaSub}>
-          Open the simulation and run your first scenario.
+          Launch the prototype and see the energy transition network in action.
         </p>
         <a href="/map" className={styles.ctaPrimary}>
           Launch the Map →
