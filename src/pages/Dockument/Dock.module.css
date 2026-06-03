@@ -259,3 +259,128 @@
 
   /* Сетка автоматически перестроит карточки в 1 колонку благодаря minmax(320px, 1fr) */
 }
+/* ОБНОВЛЕННАЯ СВЕТЛАЯ КАРТОЧКА */
+.card {
+  background-color: #ffffff;
+  border-radius: 24px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  cursor: pointer;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.015);
+  
+  position: relative; /* Чтобы позиционировать слой молний внутри */
+  overflow: hidden;    /* Скрываем всё, что выходит за границы скруглений */
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), 
+              border-color 0.4s ease, 
+              box-shadow 0.4s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: #cbd5e1;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.04);
+}
+
+/* ОБЯЗАТЕЛЬНО: Поднимаем контент выше слоя анимации */
+.card-icon,
+.card-content {
+  position: relative;
+  z-index: 2;
+}
+
+/* КОНТЕЙНЕР ДЛЯ МОЛНИЙ */
+.lightning-wrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* Слой полностью прозрачен для кликов мышкой */
+  opacity: 0;           /* В покое эффект невидим */
+  transition: opacity 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  z-index: 1;
+}
+
+/* Плавно проявляем весь слой при наведении */
+.card:hover .lightning-wrapper {
+  opacity: 1;
+}
+
+/* САМИ ВЕКТОРНЫЕ МОЛНИИ */
+.lightning-svg {
+  position: absolute;
+  top: 0;
+  right: -10px; /* Смещаем в правый угол, чтобы они не перекрывали карту целиком */
+  width: 55%;   /* Занимает чуть больше половины карты для аккуратного акцента */
+  height: 100%;
+}
+
+.lightning-path {
+  fill: none;
+  stroke: #94a3b8;        /* Элегантный сероватый оттенок (Slate) */
+  stroke-width: 1.2;       /* Ультратонкие премиальные линии */
+  stroke-opacity: 0.25;    /* Не навязчивые, едва уловимые */
+  stroke-dasharray: 400;
+  stroke-dashoffset: 400;
+  transition: stroke-dashoffset 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* 1. Эффект мгновенного удара молнии сверху вниз при наведении */
+.card:hover .lightning-path {
+  stroke-dashoffset: 0;
+  /* 2. Эффект "живого" премиального перелива (пока мышка наведена) */
+  animation: lightningFlicker 2.5s infinite linear;
+  animation-delay: 0.2s;
+}
+
+/* ХИТРЫЙ ГЛЯНЦЕВЫЙ БЛИК ДЛЯ ЭФФЕКТА ТГ ПРЕМИУМ */
+.lightning-shimmer {
+  position: absolute;
+  top: 0;
+  left: -150%;
+  width: 150%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0) 30%,
+    rgba(226, 232, 240, 0.35) 50%, /* Нежный серовато-светлый блик */
+    rgba(255, 255, 255, 0) 70%,
+    transparent 100%
+  );
+  transform: skewX(-20deg);
+}
+
+/* Запуск мягкого бегущего блика сквозь карту */
+.card:hover .lightning-shimmer {
+  animation: premiumShine 2s infinite ease-in-out;
+}
+
+/* =========================================
+   АНИМАЦИИ (КЛЮЧЕВЫЕ КАДРЫ)
+   ========================================= */
+
+/* Эффект неуловимого мерцания/переливания электрического контура */
+@keyframes lightningFlicker {
+  0%, 100% { stroke-opacity: 0.20; }
+  15% { stroke-opacity: 0.35; }
+  30% { stroke-opacity: 0.15; }
+  45% { stroke-opacity: 0.40; }
+  60% { stroke-opacity: 0.22; }
+  75% { stroke-opacity: 0.30; }
+  90% { stroke-opacity: 0.12; }
+}
+
+/* Движение глянцевого перелива */
+@keyframes premiumShine {
+  0% {
+    left: -150%;
+  }
+  70%, 100% {
+    left: 150%;
+  }
+}

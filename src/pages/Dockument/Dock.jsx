@@ -226,6 +226,24 @@ export default function Dock() {
                   // ИЗМЕНЕНИЕ 4: Сохраняем только ID при клике
                   onClick={() => setActiveSectionId(section.id)}
                 >
+                  {/* ЭФФЕКТ НЕУЛОВИМЫХ МОЛНИЙ В СТИЛЕ TG PREMIUM */}
+                  <div className={styles["lightning-wrapper"]}>
+                    <svg className={styles["lightning-svg"]} viewBox="0 0 200 200" preserveAspectRatio="none">
+                      {/* Основная изящная молния */}
+                      <path 
+                        d="M 160,0 L 120,65 L 145,60 L 90,130 L 115,125 L 60,200" 
+                        className={styles["lightning-path"]}
+                      />
+                      {/* Дополнительное тонкое ответвление для объема */}
+                      <path 
+                        d="M 135,40 L 110,80 L 125,75 L 95,120" 
+                        className={styles["lightning-path"]}
+                      />
+                    </svg>
+                    {/* Мягкий бегущий блик, создающий перелив */}
+                    <div className={styles["lightning-shimmer"]}></div>
+                  </div>
+
                   <div className={styles["card-icon"]}>{section.icon}</div>
                   <div className={styles["card-content"]}>
                     <h2>{section.title}</h2>

@@ -16,19 +16,19 @@ const TEAM = [
   },
   {
     name: "Yauheniya Litvintsava",
-    role: "Lead Frontend & QA",
+    role: "Lead Frontend & UI/UX",
     bio: "Focuses on frontend concepts, interactive testing, quality assurance, and documentation.",
     img: null,
   },
   {
     name: "Uliana Kozlytska",
-    role: "Lead UI/UX & Visualization",
+    role: "Visualization",
     bio: "Responsible for the user perspective, interface design concepts, and network visualization.",
     img: null,
   },
   {
     name: "Innokentii Mikhalevskii",
-    role: "Backend & Integration",
+    role: "Integration ",
     bio: "Handles API structure, server logic, data flow, and technical integration of components.",
     img: null,
   },
