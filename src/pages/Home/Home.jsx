@@ -1,4 +1,5 @@
 import styles from "./Home.module.css";
+import { Link } from "react-router-dom";
 
 // Данные команды взяты из проектного плана (AP-Leitung & Rollen)
 const TEAM = [
@@ -6,7 +7,7 @@ const TEAM = [
     name: "Jakob Kammerer",
     role: "Project Lead",
     bio: "Responsible for scheduling, team coordination, progress tracking, and overall project documentation.",
-    img: null, 
+    img: null,
   },
   {
     name: "Rauan Dauletbek",
@@ -55,15 +56,17 @@ export default function Home() {
           </h1>
 
           <p className={styles.heroSub}>
-            Discover how social dynamics, politics, and individual choices drive renewable energy adoption.
+            Discover how social dynamics, politics, and individual choices drive
+            renewable energy adoption.
             <br className={styles.brDesktop} />
-            An interactive tool translating complex datasets into understandable social networks.
+            An interactive tool translating complex datasets into understandable
+            social networks.
           </p>
 
           <div className={styles.heroCtas}>
-            <a href="/map" className={styles.ctaPrimary}>
+            <Link to="/map" className={styles.ctaPrimary}>
               Open Simulation →
-            </a>
+            </Link>
             <a href="#about" className={styles.ctaGhost}>
               Learn more
             </a>
@@ -88,10 +91,16 @@ export default function Home() {
               in the Energy Transition
             </h2>
             <p className={styles.aboutBody}>
-              The energy transition is a complex field involving many actors: politics, companies, research institutions, and citizens. The interactions between them are often hidden in traditional data representations.
+              The energy transition is a complex field involving many actors:
+              politics, companies, research institutions, and citizens. The
+              interactions between them are often hidden in traditional data
+              representations.
             </p>
             <p className={styles.aboutBody}>
-              Our prototype automatically converts unstructured datasets into interactive network graphs. By defining nodes and edges, we make hidden dynamics, influences, and social relationships visible and explorable for everyone.
+              Our prototype automatically converts unstructured datasets into
+              interactive network graphs. By defining nodes and edges, we make
+              hidden dynamics, influences, and social relationships visible and
+              explorable for everyone.
             </p>
           </div>
           <div className={styles.aboutVisual}>
@@ -101,7 +110,10 @@ export default function Home() {
                 style={{ background: "#00E5A0" }}
               />
               <span>ADOPTED</span>
-              <p>The actor has actively implemented or supported renewable energy technologies.</p>
+              <p>
+                The actor has actively implemented or supported renewable energy
+                technologies.
+              </p>
             </div>
             <div className={styles.aboutCard}>
               <div
@@ -109,7 +121,10 @@ export default function Home() {
                 style={{ background: "#FFB930" }}
               />
               <span>AWARE</span>
-              <p>The actor is informed about the transition but hasn't adopted yet.</p>
+              <p>
+                The actor is informed about the transition but hasn't adopted
+                yet.
+              </p>
             </div>
             <div className={styles.aboutCard}>
               <div
@@ -117,7 +132,10 @@ export default function Home() {
                 style={{ background: "#FF4D6D" }}
               />
               <span>UNAWARE</span>
-              <p>The actor has not yet been reached by information or network influence.</p>
+              <p>
+                The actor has not yet been reached by information or network
+                influence.
+              </p>
             </div>
           </div>
         </div>

@@ -1,6 +1,9 @@
 /* === Dock.module.css — Home Page ========================================== */
 /* Fonts: Syne (headings) + DM Sans (body) — same as Map.module.css          */
-
+/* Делаем глобальный фон темным, чтобы при эффекте пружины не было белых дыр */
+:global(html), :global(body) {
+  background-color: #080808;
+}
 /* ─── PAGE SHELL ─────────────────────────────────────────────────────────── */
 .page {
   background: #080808;
