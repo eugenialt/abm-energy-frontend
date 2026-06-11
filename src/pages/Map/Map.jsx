@@ -103,15 +103,7 @@ const Map = () => {
                   </option>
                 ))}
             </select>
-            <label className={styles.stepsLabel}>Steps: {numSteps}</label>
-            <input
-              className={styles.rangeSlider}
-              type="range"
-              min={1}
-              max={30}
-              value={numSteps}
-              onChange={(e) => setNumSteps(Number(e.target.value))}
-            />
+            
             <button className={styles.btn} onClick={runSimulation}>
               {" "}
               ▶ Run Simulation

@@ -5,6 +5,7 @@ import Map from './pages/Map/Map';
 import { useEffect, useState } from 'react';
 import SplashScreen from './components/SplashScreen/SplashScreen';
 import Dock from './pages/Dockument/Dock';
+import NetworkOnboarding from './pages/Home/Networkonboarding';
 
 function App() {
   const [isLoading, setIsLoading] = useState(true)
@@ -26,6 +27,7 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route path="/map" element={<Map />} />
         <Route path="/dock" element={<Dock />} />
+        <Route path='/networkboard' element={<NetworkOnboarding onEnter={() => {}} />} />
       </Routes>
     </Layout>
   );

@@ -35,11 +35,12 @@ export default function BottomBar() {
             ))}
           </div>
 
-          <NavLink to="/account" className={styles.cta}>
+
+         {/* <NavLink to="/networkboard" className={styles.cta}>
             Get Started →
-          </NavLink>
+          </NavLink> */}
         </nav>
-      </div>
+      </div> 
 
       {/* ── Mobile bottom navigation ── */}
       <div className={styles.barWrapper}>

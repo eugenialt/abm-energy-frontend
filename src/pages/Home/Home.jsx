@@ -1,5 +1,6 @@
 import styles from "./Home.module.css";
 import { Link } from "react-router-dom";
+import { useState } from "react";
 
 // Данные команды взяты из проектного плана (AP-Leitung & Rollen)
 const TEAM = [
@@ -36,8 +37,27 @@ const TEAM = [
 ];
 
 export default function Home() {
+
+  // Добавляем состояние для пасхалки
+  const [showCat, setShowCat] = useState(false);
+
+  // Функция для запуска котика
+  const handleSecretClick = () => {
+    setShowCat(true);
+    // Котик пропадет через 4 секунды, чтобы можно было запустить его снова
+    setTimeout(() => setShowCat(false), 4000);
+  };
+
   return (
     <div className={styles.page}>
+      {showCat && (
+  <div className={styles.runningCat}>
+    <img 
+      src="/running-cat.gif" // Путь к файлу в папке public (или вставь url, если тестируешь онлайн)
+      className={styles.catImg}
+    />
+  </div>
+)}
       {/* ── HERO ────────────────────────────────────────────────────────── */}
       <section className={styles.hero}>
         <div className={styles.heroBg} />
@@ -50,7 +70,19 @@ export default function Home() {
           </div>
 
           <h1 className={styles.heroTitle}>
-            Visualizing the transition.
+            <span 
+              onClick={handleSecretClick}
+              style={{
+                cursor: "pointer",
+                padding: "10px 5px 10px 0", // Увеличиваем область для удобного тапа на мобильных
+                margin: "-10px -5px -10px 0",
+                display: "inline-block",
+                WebkitTapHighlightColor: "transparent" // Убираем синее выделение при тапе
+              }}
+            >
+              V
+            </span>
+            isualizing the transition.
             <br />
             <em>One connection at a time.</em>
           </h1>
