@@ -37,7 +37,6 @@ const TEAM = [
 ];
 
 export default function Home() {
-
   // Добавляем состояние для пасхалки
   const [showCat, setShowCat] = useState(false);
 
@@ -51,13 +50,13 @@ export default function Home() {
   return (
     <div className={styles.page}>
       {showCat && (
-  <div className={styles.runningCat}>
-    <img 
-      src="/running-cat.gif" // Путь к файлу в папке public (или вставь url, если тестируешь онлайн)
-      className={styles.catImg}
-    />
-  </div>
-)}
+        <div className={styles.runningCat}>
+          <img
+            src="/running-cat.gif" // Путь к файлу в папке public (или вставь url, если тестируешь онлайн)
+            className={styles.catImg}
+          />
+        </div>
+      )}
       {/* ── HERO ────────────────────────────────────────────────────────── */}
       <section className={styles.hero}>
         <div className={styles.heroBg} />
@@ -70,14 +69,14 @@ export default function Home() {
           </div>
 
           <h1 className={styles.heroTitle}>
-            <span 
+            <span
               onClick={handleSecretClick}
               style={{
                 cursor: "pointer",
                 padding: "10px 5px 10px 0", // Увеличиваем область для удобного тапа на мобильных
                 margin: "-10px -5px -10px 0",
                 display: "inline-block",
-                WebkitTapHighlightColor: "transparent" // Убираем синее выделение при тапе
+                WebkitTapHighlightColor: "transparent", // Убираем синее выделение при тапе
               }}
             >
               V
@@ -203,14 +202,15 @@ export default function Home() {
       </section>
 
       {/* ── FOOTER CTA ──────────────────────────────────────────────────── */}
+      {/* ── FOOTER CTA ──────────────────────────────────────────────────── */}
       <section className={styles.footerCta}>
         <h2 className={styles.footerCtaTitle}>Ready to explore?</h2>
         <p className={styles.footerCtaSub}>
           Launch the prototype and see the energy transition network in action.
         </p>
-        <a href="/map" className={styles.ctaPrimary}>
+        <Link to="/map" className={styles.ctaPrimary}>
           Launch the Map →
-        </a>
+        </Link>
       </section>
     </div>
   );
