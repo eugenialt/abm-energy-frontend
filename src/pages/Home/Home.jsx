@@ -52,7 +52,7 @@ export default function Home() {
       {showCat && (
         <div className={styles.runningCat}>
           <img
-            src="/running-cat.gif" // Путь к файлу в папке public (или вставь url, если тестируешь онлайн)
+            src="\src\assets\cat.png" // Путь к файлу в папке public (или вставь url, если тестируешь онлайн)
             className={styles.catImg}
           />
         </div>

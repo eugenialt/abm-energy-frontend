@@ -656,14 +656,16 @@
 }
 
 .tooltipState {
-  font-size: 9px;
+  font-size: 8px;
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   padding: 3px 6px;
+  margin:5px 8px;
   background: rgba(255, 255, 255, 0.08);
   border-radius: 6px;
   box-shadow: 0 0 8px currentColor;
+
 }
 
 .tooltipBody {
@@ -972,7 +974,7 @@
   top: 16px;
   right: 16px;
   bottom: 16px;
-  width: clamp(340px, 25vw, 420px);
+  width: clamp(340px, 27vw, 420px);
   background: #13151f; /* Как на твоих скриншотах */
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 16px;
