@@ -1,6 +1,7 @@
 import styles from "./Home.module.css";
 import { Link } from "react-router-dom";
 import { useState } from "react";
+import catImage from '../../assets/cat.png';
 
 // Данные команды взяты из проектного плана (AP-Leitung & Rollen)
 const TEAM = [
@@ -52,7 +53,7 @@ export default function Home() {
       {showCat && (
         <div className={styles.runningCat}>
           <img
-            src="\src\assets\cat.png" // Путь к файлу в папке public (или вставь url, если тестируешь онлайн)
+            src={catImage}// Путь к файлу в папке public (или вставь url, если тестируешь онлайн)
             className={styles.catImg}
           />
         </div>
