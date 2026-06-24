@@ -40,12 +40,16 @@ const ENERGY_STD_MAPPING = {
 };
 
 const BUILD_AGE_MAPPING = {
-  1: "Vor 1919",
-  2: "1919 - 1944",
-  3: "1945 - 1980",
-  4: "1981 - 2000",
-  5: "2000-2010",
-  6: 'nach 2010'
+  1: "Heizungssystem - Fern- oder Nahwärme",
+  2: "Heizungssystem - Ölheizung",
+  3: "Heizungssystem - Gasheizung",
+  4: "Heizungssystem - Biomasseheizung (Stückholz, Hackschnitzel, Pellets)",
+  5: "Heizungssystem - Einzelfeuerstätte (Kaminofen, Kachelofen, Herd)",
+  6: "Heizungssystem - Stromdirektheizung (z.B. Infrarot)",
+  7: "Heizungssystem - Wärmepumpe",
+  8: "Heizungssystem - Solaranlage / Solarthermie",
+  9: "Heizungssystem - Anderes",
+  10: "Heizungssystem - Weiß nicht"
 };
 
 const MapRecenter = ({ center }) => {
