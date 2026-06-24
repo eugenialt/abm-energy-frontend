@@ -20,6 +20,34 @@ import {
 
 export const MUNI_COORDS = citiesData;
 
+const INCOME_MAPPING = {
+  1: "< 1.500 Euro",
+  2: "1.500 bis unter 3.000 Euro",
+  3: "3.000 bis unter 4.500 Euro",
+  4: "4.500 bis unter 6.000 Euro",
+  5: "6.000 bis unter 7.500 Euro",
+  6: "7.500 bis unter 9.000 Euro",
+  7: "über 9.000 Euro"
+};
+
+const ENERGY_STD_MAPPING = {
+  0: "Keinen konkreten Energiestandard",
+  1: "Passivhaus (A++)",
+  2: "Niedrigstenergiehaus (A+,A)",
+  3: "Niedrigenergiehaus (B)",
+  4: "Energiestandard nach Bauvorschrift (C)",
+  5: "Weiß nicht"
+};
+
+const BUILD_AGE_MAPPING = {
+  1: "Vor 1919",
+  2: "1919 - 1944",
+  3: "1945 - 1980",
+  4: "1981 - 2000",
+  5: "2000-2010",
+  6: 'nach 2010'
+};
+
 const MapRecenter = ({ center }) => {
   const map = useMap();
   useEffect(() => {
@@ -309,23 +337,72 @@ const Map = () => {
           </div>
 
           {/* Базовая информация с первого скриншота */}
+          {/* Базовая информация с первого скриншота */}
           <div className={styles.basicInfoGrid}>
             <div className={styles.bRow}>
               <span>Group:</span> 
               <b>{selectedAgent.group} · {GROUP_LABEL[selectedAgent.group]}</b>
             </div>
+            
             <div className={styles.bRowDouble}>
               <div className={styles.bCol}><span>Year Built:</span> <b>{selectedAgent.age}</b></div>
-              <div className={styles.bCol}><span>Income Bracket:</span> <b>{selectedAgent.income}</b></div>
+              
+              {/* Income Bracket (Кликабельный) */}
+              <div className={styles.bCol} style={{ display: 'flex', flexDirection: 'column' }}>
+                <div 
+                  onClick={() => setActiveInfo(activeInfo === 'income' ? null : 'income')} 
+                  style={{ cursor: "pointer", display: "flex", justifyContent: "space-between", alignItems: "center" }}
+                >
+                  <span style={{ borderBottom: "1px dashed var(--text-muted)" }}>Income Bracket:</span> 
+                  <b>{selectedAgent.income}</b>
+                </div>
+                {activeInfo === 'income' && (
+                  <span style={{ fontSize: "0.75rem", color: "var(--text-muted)", marginTop: "4px" }}>
+                    {INCOME_MAPPING[selectedAgent.income] || "Нет данных"}
+                  </span>
+                )}
+              </div>
             </div>
+
             <div className={styles.bRowDouble}>
-              <div className={styles.bCol}><span>Building Age Category:</span> <b>{selectedAgent.build_age}</b></div>
-              <div className={styles.bCol}><span>Energy std.:</span> <b>{selectedAgent.energy_std}</b></div>
+              {/* Building Age Category (Кликабельный) */}
+              <div className={styles.bCol} style={{ display: 'flex', flexDirection: 'column' }}>
+                <div 
+                  onClick={() => setActiveInfo(activeInfo === 'build_age' ? null : 'build_age')} 
+                  style={{ cursor: "pointer", display: "flex", justifyContent: "space-between", alignItems: "center" }}
+                >
+                  <span style={{ borderBottom: "1px dashed var(--text-muted)" }}>Building Age Category:</span> 
+                  <b>{selectedAgent.build_age}</b>
+                </div>
+                {activeInfo === 'build_age' && (
+                  <span style={{ fontSize: "0.75rem", color: "var(--text-muted)", marginTop: "4px" }}>
+                    {BUILD_AGE_MAPPING[selectedAgent.build_age] || "Нет данных"}
+                  </span>
+                )}
+              </div>
+
+              {/* Energy std (Кликабельный) */}
+              <div className={styles.bCol} style={{ display: 'flex', flexDirection: 'column' }}>
+                <div 
+                  onClick={() => setActiveInfo(activeInfo === 'energy_std' ? null : 'energy_std')} 
+                  style={{ cursor: "pointer", display: "flex", justifyContent: "space-between", alignItems: "center" }}
+                >
+                  <span style={{ borderBottom: "1px dashed var(--text-muted)" }}>Energy std.:</span> 
+                  <b>{selectedAgent.energy_std}</b>
+                </div>
+                {activeInfo === 'energy_std' && (
+                  <span style={{ fontSize: "0.75rem", color: "var(--text-muted)", marginTop: "4px" }}>
+                    {ENERGY_STD_MAPPING[selectedAgent.energy_std] || "Нет данных"}
+                  </span>
+                )}
+              </div>
             </div>
+
             <div className={styles.bRow}>
               <span>Subsidy:</span> 
               <b>{selectedAgent.subsidy ? "Yes" : "No"}</b>
             </div>
+            
             <div className={styles.bRow}>
               <span>Network:</span> 
               <b>{networkCount} known renovators</b>
