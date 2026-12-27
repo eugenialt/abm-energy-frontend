@@ -44,25 +44,33 @@ abm-energy-frontend/
 ├── index.html            # Application entry point
 ├── package.json          # Frontend dependencies and scripts
 └── vite.config.js        # Vite configuration
+```
 
+---
 
-Getting Started
+## Getting Started
 Prerequisites
 Node.js (v18+ recommended) & npm
 
 Python 3.10+
 
-1. Run the Frontend
+#### 1. Run the Frontend
 Bash
+```
 npm install
 npm run dev
+```
+
 The app will be available locally at http://localhost:5173.
 
-2. Backend & Data Processing (Python)
+#### 2. Backend & Data Processing (Python)
 Navigate to the back_end directory to run data cleaning, analysis, or backend scripts:
 
 Bash
+```
 cd back_end
 python clean.py
-Project Context & Team
+```
+
+#### Project Context
 Developed as a 12-ECTS interdisciplinary study project (Studienprojekt, SS 2026) in the Digitalisierung–Innovation–Gesellschaft (DiG) program at the University of Salzburg (PLUS), supervised by Georg Weinberger.
