@@ -6,6 +6,7 @@ import {
   STATE_COLORS,
   GROUP_LABEL,
   getAgentDetails,
+  STATE_TRANSLATION,
 } from "../../mockData";
 import citiesData from "../../austria_cities.json";
 import {
@@ -18,6 +19,38 @@ import {
 } from "react-leaflet";
 
 export const MUNI_COORDS = citiesData;
+
+const INCOME_MAPPING = {
+  1: "< 1.500 Euro",
+  2: "1.500 bis unter 3.000 Euro",
+  3: "3.000 bis unter 4.500 Euro",
+  4: "4.500 bis unter 6.000 Euro",
+  5: "6.000 bis unter 7.500 Euro",
+  6: "7.500 bis unter 9.000 Euro",
+  7: "über 9.000 Euro"
+};
+
+const ENERGY_STD_MAPPING = {
+  0: "Keinen konkreten Energiestandard",
+  1: "Passivhaus (A++)",
+  2: "Niedrigstenergiehaus (A+,A)",
+  3: "Niedrigenergiehaus (B)",
+  4: "Energiestandard nach Bauvorschrift (C)",
+  5: "Weiß nicht"
+};
+
+const BUILD_AGE_MAPPING = {
+  1: "Heizungssystem - Fern- oder Nahwärme",
+  2: "Heizungssystem - Ölheizung",
+  3: "Heizungssystem - Gasheizung",
+  4: "Heizungssystem - Biomasseheizung (Stückholz, Hackschnitzel, Pellets)",
+  5: "Heizungssystem - Einzelfeuerstätte (Kaminofen, Kachelofen, Herd)",
+  6: "Heizungssystem - Stromdirektheizung (z.B. Infrarot)",
+  7: "Heizungssystem - Wärmepumpe",
+  8: "Heizungssystem - Solaranlage / Solarthermie",
+  9: "Heizungssystem - Anderes",
+  10: "Heizungssystem - Weiß nicht"
+};
 
 const MapRecenter = ({ center }) => {
   const map = useMap();
@@ -105,6 +138,7 @@ const Map = () => {
       transitionProb = agentDetails.history[0].prob;
     }
   }
+  const [activeInfo, setActiveInfo] = useState(null);
 
   return (
     <div className={styles.mapPage}>
@@ -241,8 +275,7 @@ const Map = () => {
                     <div className={styles.tooltipHeader}>
                       <span className={styles.tooltipId}>Agent #{agent.id}</span>
                       <span className={styles.tooltipState} style={{ color: markerColor }}>
-                        {currentState}
-                      </span>
+                      {STATE_TRANSLATION[currentState] || currentState}                      </span>
                     </div>
                     <div className={styles.tooltipBody}>
                       <div className={styles.tRow}>
@@ -308,23 +341,72 @@ const Map = () => {
           </div>
 
           {/* Базовая информация с первого скриншота */}
+          {/* Базовая информация с первого скриншота */}
           <div className={styles.basicInfoGrid}>
             <div className={styles.bRow}>
               <span>Group:</span> 
               <b>{selectedAgent.group} · {GROUP_LABEL[selectedAgent.group]}</b>
             </div>
+            
             <div className={styles.bRowDouble}>
-              <div className={styles.bCol}><span>Age:</span> <b>{selectedAgent.age}</b></div>
-              <div className={styles.bCol}><span>Income:</span> <b>{selectedAgent.income}</b></div>
+              <div className={styles.bCol}><span>Year Built:</span> <b>{selectedAgent.age}</b></div>
+              
+              {/* Income Bracket (Кликабельный) */}
+              <div className={styles.bCol} style={{ display: 'flex', flexDirection: 'column' }}>
+                <div 
+                  onClick={() => setActiveInfo(activeInfo === 'income' ? null : 'income')} 
+                  style={{ cursor: "pointer", display: "flex", justifyContent: "space-between", alignItems: "center" }}
+                >
+                  <span style={{ borderBottom: "1px dashed var(--text-muted)" }}>Income Bracket:</span> 
+                  <b>{selectedAgent.income}</b>
+                </div>
+                {activeInfo === 'income' && (
+                  <span style={{ fontSize: "0.75rem", color: "var(--text-muted)", marginTop: "4px" }}>
+                    {INCOME_MAPPING[selectedAgent.income] || "Нет данных"}
+                  </span>
+                )}
+              </div>
             </div>
+
             <div className={styles.bRowDouble}>
-              <div className={styles.bCol}><span>Build age cat:</span> <b>{selectedAgent.build_age}</b></div>
-              <div className={styles.bCol}><span>Energy std:</span> <b>{selectedAgent.energy_std}</b></div>
+              {/* Building Age Category (Кликабельный) */}
+              <div className={styles.bCol} style={{ display: 'flex', flexDirection: 'column' }}>
+                <div 
+                  onClick={() => setActiveInfo(activeInfo === 'build_age' ? null : 'build_age')} 
+                  style={{ cursor: "pointer", display: "flex", justifyContent: "space-between", alignItems: "center" }}
+                >
+                  <span style={{ borderBottom: "1px dashed var(--text-muted)" }}>Building Age Category:</span> 
+                  <b>{selectedAgent.build_age}</b>
+                </div>
+                {activeInfo === 'build_age' && (
+                  <span style={{ fontSize: "0.75rem", color: "var(--text-muted)", marginTop: "4px" }}>
+                    {BUILD_AGE_MAPPING[selectedAgent.build_age] || "Нет данных"}
+                  </span>
+                )}
+              </div>
+
+              {/* Energy std (Кликабельный) */}
+              <div className={styles.bCol} style={{ display: 'flex', flexDirection: 'column' }}>
+                <div 
+                  onClick={() => setActiveInfo(activeInfo === 'energy_std' ? null : 'energy_std')} 
+                  style={{ cursor: "pointer", display: "flex", justifyContent: "space-between", alignItems: "center" }}
+                >
+                  <span style={{ borderBottom: "1px dashed var(--text-muted)" }}>Energy std.:</span> 
+                  <b>{selectedAgent.energy_std}</b>
+                </div>
+                {activeInfo === 'energy_std' && (
+                  <span style={{ fontSize: "0.75rem", color: "var(--text-muted)", marginTop: "4px" }}>
+                    {ENERGY_STD_MAPPING[selectedAgent.energy_std] || "Нет данных"}
+                  </span>
+                )}
+              </div>
             </div>
+
             <div className={styles.bRow}>
               <span>Subsidy:</span> 
               <b>{selectedAgent.subsidy ? "Yes" : "No"}</b>
             </div>
+            
             <div className={styles.bRow}>
               <span>Network:</span> 
               <b>{networkCount} known renovators</b>
@@ -349,26 +431,100 @@ const Map = () => {
                   <div className={styles.decisionValue}>{agentDetails.decisionModel.score}%</div>
                 </div>
                 <div className={styles.divider}></div>
-                <div className={styles.cyberRow}>
-                  <span className={styles.cyberRowLabel}>Subsidy/Support</span>
-                  <span className={styles.cyberRowValueWhite}>✓ {agentDetails.decisionModel.subsidy}</span>
-                </div>
-                <div className={styles.cyberRow}>
-                  <span className={styles.cyberRowLabel}>Trigger Event</span>
-                  <span className={styles.cyberRowValueWhite}>✓ {agentDetails.decisionModel.triggerEvent}</span>
-                </div>
-                <div className={styles.cyberRow}>
-                  <span className={styles.cyberRowLabel}>Social Influence</span>
-                  <span className={styles.cyberRowValueWhite}>{agentDetails.decisionModel.socialInfluence}</span>
-                </div>
-                <div className={styles.cyberRow}>
-                  <span className={styles.cyberRowLabel}>Info Sources</span>
-                  <span className={styles.cyberRowValueWhite}>{agentDetails.decisionModel.infoSources}</span>
-                </div>
-                <div className={styles.cyberRow}>
-                  <span className={styles.cyberRowLabel}>Known Renovators</span>
-                  <span className={styles.cyberRowValueWhite}>{agentDetails.decisionModel.knownRenovators}</span>
-                </div>
+                {/* Subsidy/Support */}
+<div style={{ display: "flex", flexDirection: "column" }}>
+  <div 
+    className={styles.cyberRow} 
+    onClick={() => setActiveInfo(activeInfo === 'subsidy' ? null : 'subsidy')}
+    style={{ cursor: "pointer" }}
+  >
+    <span className={styles.cyberRowLabel} style={{ borderBottom: "1px dashed var(--text-muted)" }}>
+      Subsidy/Support
+    </span>
+    <span className={styles.cyberRowValueWhite}>✓ {agentDetails.decisionModel.subsidy}</span>
+  </div>
+  {activeInfo === 'subsidy' && (
+    <div style={{ fontSize: "0.75rem", color: "var(--text-muted)", paddingBottom: "10px", lineHeight: "1.4" }}>
+      Availability of subsidies or financial support. E.g., government funding for solar panels significantly increases the probability of transition.
+    </div>
+  )}
+</div>
+
+{/* Trigger Event */}
+<div style={{ display: "flex", flexDirection: "column" }}>
+  <div 
+    className={styles.cyberRow} 
+    onClick={() => setActiveInfo(activeInfo === 'trigger' ? null : 'trigger')}
+    style={{ cursor: "pointer" }}
+  >
+    <span className={styles.cyberRowLabel} style={{ borderBottom: "1px dashed var(--text-muted)" }}>
+      Trigger Event
+    </span>
+    <span className={styles.cyberRowValueWhite}>✓ {agentDetails.decisionModel.triggerEvent}</span>
+  </div>
+  {activeInfo === 'trigger' && (
+    <div style={{ fontSize: "0.75rem", color: "var(--text-muted)", paddingBottom: "10px", lineHeight: "1.4" }}>
+      A specific event that prompts immediate consideration of a transition, such as a broken boiler or a sudden spike in heating prices.
+    </div>
+  )}
+</div>
+
+{/* Social Influence */}
+<div style={{ display: "flex", flexDirection: "column" }}>
+  <div 
+    className={styles.cyberRow} 
+    onClick={() => setActiveInfo(activeInfo === 'social' ? null : 'social')}
+    style={{ cursor: "pointer" }}
+  >
+    <span className={styles.cyberRowLabel} style={{ borderBottom: "1px dashed var(--text-muted)" }}>
+      Social Influence
+    </span>
+    <span className={styles.cyberRowValueWhite}>{agentDetails.decisionModel.socialInfluence}</span>
+  </div>
+  {activeInfo === 'social' && (
+    <div style={{ fontSize: "0.75rem", color: "var(--text-muted)", paddingBottom: "10px", lineHeight: "1.4" }}>
+      The degree to which the agent is susceptible to the opinions and behaviors of their social circle.
+    </div>
+  )}
+</div>
+
+{/* Info Sources */}
+<div style={{ display: "flex", flexDirection: "column" }}>
+  <div 
+    className={styles.cyberRow} 
+    onClick={() => setActiveInfo(activeInfo === 'info' ? null : 'info')}
+    style={{ cursor: "pointer" }}
+  >
+    <span className={styles.cyberRowLabel} style={{ borderBottom: "1px dashed var(--text-muted)" }}>
+      Info Sources
+    </span>
+    <span className={styles.cyberRowValueWhite}>{agentDetails.decisionModel.infoSources}</span>
+  </div>
+  {activeInfo === 'info' && (
+    <div style={{ fontSize: "0.75rem", color: "var(--text-muted)", paddingBottom: "10px", lineHeight: "1.4" }}>
+      How actively the agent seeks and consumes information about renewable energy (e.g., news, brochures).
+    </div>
+  )}
+</div>
+
+{/* Known Renovators */}
+<div style={{ display: "flex", flexDirection: "column" }}>
+  <div 
+    className={styles.cyberRow} 
+    onClick={() => setActiveInfo(activeInfo === 'network' ? null : 'network')}
+    style={{ cursor: "pointer" }}
+  >
+    <span className={styles.cyberRowLabel} style={{ borderBottom: "1px dashed var(--text-muted)" }}>
+      Known Renovators
+    </span>
+    <span className={styles.cyberRowValueWhite}>{agentDetails.decisionModel.knownRenovators}</span>
+  </div>
+  {activeInfo === 'network' && (
+    <div style={{ fontSize: "0.75rem", color: "var(--text-muted)", paddingBottom: "10px", lineHeight: "1.4" }}>
+      The network effect or 'pressure' exerted by acquaintances who have already adopted green energy.
+    </div>
+  )}
+</div>
               </div>
             </div>
 

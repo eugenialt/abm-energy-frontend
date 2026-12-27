@@ -18,6 +18,12 @@ export const GROUP_LABEL = {
   6: "No Actions",
 };
 
+export const STATE_TRANSLATION = {
+  ADOPTED: "Maßnahme umgesetzt",
+  AWARE: "aufmerksam / informiert",
+  UNAWARE: "noch nicht beeinflusst",
+};
+
 function seededRand(seed) {
   let s = seed % 2147483647;
   if (s <= 0) s += 2147483646;
