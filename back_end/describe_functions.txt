@@ -1,0 +1,141 @@
+ABM4energie project function descriptions
+
+This file documents the current code modules and their key functions.
+
+## src/db/services.py
+
+- `normalize_value(value)`
+  - Clean a raw field value.
+  - Returns `None` for empty strings, `.` or `null`.
+  - Preserves non-empty string values after stripping whitespace.
+- `fill_defaults(record)`
+  - Normalizes all values in a record using `normalize_value`.
+  - Sets `GROUP_BEH` to "6" when missing or invalid.
+  - Replaces other missing values with an empty string.
+- `clean_survey_data(records)`
+  - Filters survey records and ensures each has `GROUP_BEH`.
+  - Normalizes each record and fills defaults.
+- `load_survey_data()`
+  - Loads raw data from `src/db/repository.py`.
+  - Validates that the JSON is a list.
+  - Returns cleaned survey records.
+
+## src/agents/schemas.py
+
+- `Agent`
+  - Pydantic model representing a survey respondent.
+  - Fields:
+    - `id`: int
+    - `group`: Optional[int]
+    - `income`: Optional[float]
+    - `age`: Optional[int]
+    - `building_type`: Optional[str]
+    - `build_age`: Optional[int]
+    - `energy_std`: Optional[str]
+    - `subsidy`: Optional[float]
+    - `info_pas`: Optional[float]
+    - `info_s11`: Optional[float]
+    - `municipality`: Optional[str]
+    - `state`: Optional[str]
+
+## src/agents/services.py
+
+- `parse_int(value)`
+  - Safely parse int or return `None`.
+  - Accepts numeric strings and floats.
+- `parse_float(value)`
+  - Safely parse float or return `None`.
+  - Accepts numeric strings and ints.
+- `get_state_by_group(group)`
+  - Maps `GROUP_BEH` values to state labels.
+  - `1, 2, 3` → `ADOPTED`
+  - `4, 5` → `AWARE`
+  - `6` → `UNAWARE`
+- `record_to_agent(record)`
+  - Converts a cleaned survey record into an `Agent`.
+  - Validates numeric `id` and maps survey fields to agent attributes.
+  - Limits income to expected values `(1.0, 2.0, 3.0, 4.0, 5.0)`.
+- `load_agents()`
+  - Loads cleaned survey records and returns a list of `Agent` objects.
+
+## src/simulation/network.py
+
+- `same_municipality(agent, other)`
+  - Checks whether both agents have the same municipality.
+- `spatial_weight(agent, other)`
+  - Returns `1.0` when agents share municipality, otherwise `0.0`.
+- `numeric_similarity(value_a, value_b, max_diff)`
+  - Computes a similarity score for numeric values.
+  - Returns `0.5` if either value is missing.
+  - Returns `1.0 - min(diff, max_diff) / max_diff` otherwise.
+- `homophily_weight(agent, other)`
+  - Computes average similarity over:
+    - income
+    - age
+    - building_type
+    - build_age
+- `influence_weight(agent, other)`
+  - Computes average influence from each agent's group.
+  - Group influences:
+    - `1, 2` → `1.0`
+    - `3` → `0.8`
+    - `4` → `0.5`
+    - `5` → `0.4`
+    - `6` → `0.0`
+- `edge_weight(agent, other)`
+  - Combines spatial, homophily, and influence weights.
+  - Returns `0.0` if agents are not in the same municipality.
+  - Uses fixed coefficients: `0.4` spatial, `0.3` homophily, `0.3` influence.
+- `build_agent_graph(agents)`
+  - Builds a `networkx.Graph` from `Agent` objects.
+  - Adds nodes with agent attributes and weighted edges.
+  - Only connects agents within the same municipality.
+
+## src/simulation/core.py
+
+- `susceptibility(agent)`
+  - Computes a personal susceptibility multiplier from `info_pas` and `info_s11`.
+  - Normalizes values assuming a 0–100 scale.
+  - Maps average awareness to the range `[0.5, 1.5]`.
+- `StepResult`
+  - Data class for per-step simulation summaries.
+  - Contains step number, adopted counts, total agents, adoption rate, and distributions.
+- `SimulationState`
+  - Tracks agents, their current states, and the simulation graph.
+  - Stores base adoption probabilities and component weights.
+  - `init_agents(agents, graph)` initializes the agent state mapping.
+  - `get_neighbors(agent_id)` returns neighbor IDs from the graph.
+  - `get_edge_weight(agent_id, neighbor_id)` returns the edge weight.
+  - `calculate_adoption_probability(agent_id)` computes adoption probability from adopted neighbors.
+  - `update_agent_state(agent_id, adopt)` updates an agent's state according to transitions.
+  - `get_state_distribution()` counts agents by state.
+  - `get_group_distribution()` counts agents by group.
+  - `count_adopted()` counts adopted agents.
+- `run_simulation_steps(agents, graph, num_steps, p_unaware, p_aware, alpha, beta, gamma)`
+  - Runs the simulation for the requested number of steps.
+  - Uses `random.random()` to decide adoption events.
+  - Returns a list of `StepResult` objects.
+
+## src/simulation/services.py
+
+- `run_simulation()`
+  - Loads agents and builds the agent graph.
+  - Returns the constructed `networkx.Graph`.
+
+## src/agents/views.py
+
+- `get_agents()`
+  - Returns all loaded agents.
+- `get_municipalities()`
+  - Groups agents by `municipality` and returns the mapping.
+- `get_income_groups()`
+  - Returns counts by agent income group.
+
+## src/simulation/views.py
+
+- `get_simulation_steps(...)`
+  - Loads the simulation graph.
+  - Optionally filters by municipality.
+  - Converts graph nodes to agents and runs `run_simulation_steps`.
+  - Returns simulation results with step summaries.
+  - Exposed at `/simulation/steps`.
