@@ -61,7 +61,7 @@ npm install
 npm run dev
 ```
 
-The app will be available locally at http://localhost:5173.
+The app will be available locally at https://abm-energy-frontend.vercel.app.
 
 #### 2. Backend & Data Processing (Python)
 Navigate to the back_end directory to run data cleaning, analysis, or backend scripts:
